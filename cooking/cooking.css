@@ -1,0 +1,101 @@
+/* =====================================================================
+   cooking/cooking.css — 「料理」タブの見た目（クラス名は ck- で始まる）
+   色は index.html の変数（--purple など）をそのまま使う
+   ===================================================================== */
+
+/* ---- 共通：見出し・小さい文字 ---- */
+.ck-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:#6B5F73;margin:22px 0 8px;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.ck-label small{font-size:12px;font-weight:400;color:var(--sub)}
+.ck-note{margin:14px 16px 0;font-size:13px;line-height:1.7;color:#6B5F73;background:#fff;border-radius:14px;padding:12px 14px}
+.ck-hint{font-size:12px;color:var(--sub);text-align:center;padding:10px 24px 0;line-height:1.6}
+.ck-status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--purple-d);padding:0 16px}
+.ck-status:not(:empty){padding-top:12px}
+.ck-link{background:none;border:none;color:var(--purple-d);font-size:14px;font-weight:600;padding:6px 0}
+.ck-clear{display:block;margin:2px 16px 0;font-size:13px}
+.ck-mid{display:block;margin:20px auto 0}
+.ck-warn{color:#D2453B;font-weight:600}
+.ck-row-sub{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.ck-empty-s{font-size:14px;color:var(--sub);line-height:1.8}
+
+/* ---- 冷蔵庫のまとめカード ---- */
+.ck-fridge{margin:14px 16px 0;width:calc(100% - 32px);display:flex;align-items:center;gap:14px;background:#fff;border:none;border-radius:18px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:left}
+.ck-fridge-ic{width:48px;height:48px;border-radius:14px;background:var(--purple-soft);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.ck-fridge-t{flex:1;min-width:0}
+.ck-fridge-t b{display:block;font-size:16px}
+.ck-fridge-t small{display:block;font-size:13px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- 食材のチップ（タップで選択） ---- */
+.ck-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}
+.ck-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;color:var(--ink)}
+.ck-chip.urgent{border-color:#F0B9A8;background:#FFF5F1}
+.ck-chip.on{border-color:var(--purple);background:var(--purple);color:#fff;font-weight:600}
+
+/* ---- 条件カード ---- */
+.ck-card{margin:0 16px;background:#fff;border-radius:16px;padding:6px 14px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.ck-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ck-opt.col{flex-direction:column;align-items:stretch;gap:8px}
+.ck-opt input{border:1px solid var(--line);border-radius:10px;font-size:16px;padding:10px 12px;background:#FBFAFA;color:var(--ink)}
+.ck-mseg{display:flex;background:#F1EEF3;border-radius:999px;padding:3px;gap:2px;flex:none}
+.ck-mseg button{border:none;background:none;border-radius:999px;padding:7px 11px;font-size:14px;color:#8A8090;white-space:nowrap}
+.ck-mseg button.on{background:#fff;color:var(--purple-d);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ck-genres{display:flex;flex-wrap:wrap;gap:6px}
+.ck-g{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
+.ck-g.on{border-color:var(--purple);color:var(--purple-d);background:var(--purple-soft);font-weight:700}
+.ck-tools{display:flex;align-items:center;justify-content:space-between;width:100%;border:none;background:none;padding:12px 0 8px;font-size:13px;color:#6B5F73;text-align:left}
+.ck-tools span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-go{margin-top:24px}
+.ck-go:disabled{opacity:.6}
+
+/* ---- 考え中・エラー ---- */
+.ck-busy{margin:20px 16px 0;background:#fff;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:#6B5F73}
+.ck-busy small{flex-basis:100%;font-size:12px;color:var(--sub);padding-left:20px}
+.ck-err{margin:20px 16px 0;background:#FFF3F1;border:1px solid #F0CFC9;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;color:#8A3B30}
+
+/* ---- 提案された料理のカード ---- */
+.ck-rc{display:block;width:calc(100% - 32px);margin:0 16px 10px;background:#fff;border:none;border-radius:16px;padding:14px 16px;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.ck-rc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ck-rc-top b{font-size:17px}
+.ck-rc-meta{font-size:13px;color:var(--sub);white-space:nowrap}
+.ck-rc-pt{font-size:13px;color:#6B8F5E;margin-top:6px;line-height:1.5}
+.ck-rc-ing{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ck-tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;margin-right:4px}
+.ck-tag.have{background:#EAF5EC;color:#3F7A4C}
+.ck-tag.buy{background:#FFF1DE;color:#9A6514}
+.ck-again{display:block;margin:4px auto 0;background:#fff;border:1.5px solid var(--purple);color:var(--purple-d);border-radius:999px;padding:10px 20px;font-size:15px;font-weight:600}
+
+/* ---- 最近作った料理 ---- */
+.ck-hist{margin:0 16px;background:#fff;border-radius:14px;padding:4px 14px}
+.ck-hist div{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.ck-hist div:last-child{border-bottom:none}
+.ck-hist small{color:var(--sub)}
+
+/* ---- レシピの詳細 ---- */
+.ck-rd{padding:16px}
+.ck-rd h2{margin:0 0 6px;font-size:21px}
+.ck-sec{font-size:14px;font-weight:700;color:var(--purple-d);margin:20px 0 8px}
+.ck-ing{background:#fff;border-radius:12px;padding:2px 12px}
+.ck-ing div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ck-ing div:last-child{border-bottom:none}
+.ck-ing small{color:var(--sub);font-size:14px;white-space:nowrap}
+.ck-steps{margin:0;padding:0;list-style:none;counter-reset:st}
+.ck-steps li{counter-increment:st;position:relative;background:#fff;border-radius:12px;padding:12px 12px 12px 46px;margin-bottom:8px;font-size:15px;line-height:1.65}
+.ck-steps li::before{content:counter(st);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--purple);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ---- 残りの食材の一覧 ---- */
+.ck-add{margin-top:16px}
+.ck-plist .item{padding-top:12px;padding-bottom:12px;font-size:16px}
+.ck-sub{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.ck-lv{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:#6B5F73;flex:none;width:74px}
+.ck-lv i{display:block;width:100%;height:6px;border-radius:3px;background:#EEE9F1;overflow:hidden}
+.ck-lv b{display:block;height:100%;border-radius:3px}
+.ck-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px}
+.ck-levels button{background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 4px;font-size:14px}
+.ck-levels button.on{border-color:var(--purple);color:var(--purple-d);font-weight:700}
+
+/* ---- オン／オフのスイッチ（チェックボックスを見た目だけ変える） ---- */
+.ck-sw{appearance:none;-webkit-appearance:none;flex:none!important;width:50px!important;height:30px;border-radius:15px;background:#DDD8E0;position:relative;padding:0!important;transition:background .2s;cursor:pointer}
+.ck-sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.ck-sw:checked{background:var(--purple)}
+.ck-sw:checked::after{transform:translateX(20px)}
+/* 「作った！」の食材ごとの選択（名前の下にボタンを並べる） */
+.ck-urow{flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px;padding-bottom:12px}
