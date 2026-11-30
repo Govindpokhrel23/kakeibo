@@ -317,3 +317,6 @@ textarea.input { resize: vertical; margin-bottom: 8px; }
 .embed body { background: var(--bg); }
 .embed #run-badge { top: 8px; }
 .import-btn { margin-top: 6px; }
+
+/* GPX読み込みボタン（GPSボタンの青色版） */
+.gpx-btn { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #bfdbfe; margin-top: -4px; }

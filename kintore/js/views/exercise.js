@@ -14,6 +14,8 @@ import { openSheet, closeSheet, toast } from '../ui.js';
 import { state } from '../state.js';
 import { go } from '../router.js';
 import { esc, fmt, uid, formatJP } from '../utils.js';
+import { importGpxFile } from '../services/gpx-import.js';
+import { openRunDetail } from '../components/run-detail.js';
 
 const MINUTE_PRESETS = [10, 20, 30, 45, 60, 90];
 
@@ -31,6 +33,13 @@ export function renderExercise(el) {
       <span><b>GPSで記録する</b><small>走った道が地図に赤く光ります</small></span>
       <span class="gps-go">›</span>
     </button>
+    <!-- 他のアプリで記録したルート（GPX）を読み込む：画面OFFでも記録したい時用 -->
+    <button class="card gps-btn gpx-btn" data-ex="gpx">
+      <span class="gps-ic">📂</span>
+      <span><b>GPXを読み込む</b><small>画面OFFで記録したルートを地図に出す</small></span>
+      <span class="gps-go">›</span>
+    </button>
+    <input type="file" id="gpx-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
     <div class="muted small">あとから入力する時はこちら</div>
     <div class="ex-big">
       <button class="card ex-btn" data-ex="walk"><span>🚶</span>ウォーキング</button>
@@ -50,9 +59,26 @@ export function renderExercise(el) {
     if (!b) return;
     const id = b.dataset.ex;
     if (id === 'gps') go('run');
+    else if (id === 'gpx') el.querySelector('#gpx-file').click(); // ファイル選択を開く
     else if (id === 'walk') openWalk();
     else if (id === 'run') openRun();
     else openOther(OTHER_EXERCISES.find((x) => x.id === id));
+  };
+
+  // GPXファイルを選んだ時 → 読み込んで保存 → 地図を表示
+  el.querySelector('#gpx-file').onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = ''; // 同じファイルをもう一度選べるように空にする
+    if (!file) return;
+    try {
+      const { date, entry } = await importGpxFile(file);
+      toast(`${entry.distance.toFixed(2)}km・${fmt(entry.kcal)}kcal を記録しました`);
+      state.date = date;
+      go('home');
+      openRunDetail(entry);
+    } catch (err) {
+      toast(err.message);
+    }
   };
 }
 

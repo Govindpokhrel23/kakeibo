@@ -3,7 +3,7 @@
 // 電波がなくてもアプリが開けるように、ファイルをiPhoneに保存しておく
 // ※ ファイルを更新したら CACHE の番号を上げる（v1 → v2）
 // =============================================================
-const CACHE = 'kintore-v3';
+const CACHE = 'kintore-v4';
 
 const FILES = [
   './',
@@ -34,6 +34,7 @@ const FILES = [
   'js/services/map.js',
   'js/services/health-import.js',
   'js/components/run-detail.js',
+  'js/services/gpx-import.js',
 ];
 
 // インストール時：全ファイルを保存
