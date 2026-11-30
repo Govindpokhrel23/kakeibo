@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>筋トレ</title>
+  <!-- iPhoneのホーム画面に追加した時の設定 -->
+  <meta name="theme-color" content="#16a34a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="筋トレ">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 上のヘッダー -->
+  <header class="app-header"><h1>💪 筋トレ</h1></header>
+
+  <!-- 各画面はここに描かれる（js/views/*.js） -->
+  <main id="view"></main>
+
+  <!-- 下のタブ -->
+  <nav class="tabbar">
+    <button data-tab="home" class="active"><span class="ic">🏠</span><span>ホーム</span></button>
+    <button data-tab="meal"><span class="ic">🍚</span><span>食事</span></button>
+    <button data-tab="exercise"><span class="ic">🏃</span><span>運動</span></button>
+    <button data-tab="graph"><span class="ic">📈</span><span>グラフ</span></button>
+    <button data-tab="settings"><span class="ic">⚙️</span><span>設定</span></button>
+  </nav>
+
+  <!-- 下から出るシート・通知 -->
+  <div id="sheet-root"></div>
+  <div id="toast"></div>
+  <!-- GPS記録中に他の画面にいる時のお知らせ -->
+  <button id="run-badge" hidden></button>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

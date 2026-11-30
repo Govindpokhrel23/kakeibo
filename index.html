@@ -335,8 +335,12 @@ details pre{white-space:pre-wrap;font-size:11px;background:#fff;padding:8px;bord
 </style>
 <!-- 料理タブの見た目（cooking/cooking.css・本体のCSSより後に読み込む） -->
 <link rel="stylesheet" href="cooking/cooking.css?v=2.5">
+<!-- 家計簿⇄筋トレの切り替えバー（app-switch.css・本体より後に読み込んで上書き） -->
+<link rel="stylesheet" href="app-switch.css?v=2.6">
 </head>
 <body>
+<!-- 一番上の「家計簿 ⇄ 筋トレ」切り替え（中身は app-switch.js） -->
+<div class="appswitch" id="appswitch"></div>
 <header class="hdr" id="hdr"></header>
 <main id="view"></main>
 
@@ -1899,5 +1903,6 @@ document.getElementById("pick").onchange=async ev=>{
   if(!standalone&&/iPhone|iPad/.test(navigator.userAgent))setTimeout(()=>toast("Safariの共有ボタン →「ホーム画面に追加」でアプリになります"),800);
 })();
 </script>
+<script src="app-switch.js?v=2.6"></script>
 </body>
 </html>

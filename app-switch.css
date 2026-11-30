@@ -1,0 +1,52 @@
+/* =============================================================
+   app-switch.css
+   一番上の「家計簿 ⇄ 筋トレ」切り替えバー
+   ・家計簿のときは紫、筋トレのときは緑
+   ・筋トレ画面は kintore/ を iframe で上に重ねて表示する
+   ============================================================= */
+
+:root { --asw-h: 46px; } /* 切り替えバーの高さ（ステータスバーの下の部分） */
+
+/* ---- 切り替えバー ---- */
+.appswitch {
+  position: sticky; top: 0; z-index: 6;
+  background: var(--purple);
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  height: calc(env(safe-area-inset-top, 0px) + var(--asw-h));
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s;
+}
+.appswitch.fit { background: #16a34a; } /* 筋トレのとき */
+.appswitch .asw {
+  display: flex; gap: 4px; padding: 4px;
+  width: min(100%, 300px);
+  background: rgba(255, 255, 255, .22); border-radius: 999px;
+}
+.appswitch button {
+  flex: 1; border: none; border-radius: 999px; padding: 6px 4px;
+  background: none; color: #fff; font-size: 15px; font-weight: 600;
+}
+.appswitch button.on { background: #fff; color: var(--purple-d); }
+.appswitch.fit button.on { color: #15803d; }
+
+/* ---- 家計簿のヘッダーは切り替えバーの下にくっつける ---- */
+.hdr {
+  top: calc(env(safe-area-inset-top, 0px) + var(--asw-h));
+  padding-top: 10px;
+  min-height: 64px;
+}
+
+/* ---- 筋トレ画面（iframe） ---- */
+.fitframe {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+  top: calc(env(safe-area-inset-top, 0px) + var(--asw-h));
+  width: 100%; height: calc(100% - env(safe-area-inset-top, 0px) - var(--asw-h));
+  border: 0; background: #f3f5f4;
+}
+.fitframe[hidden] { display: none; }
+
+/* 筋トレ表示中は家計簿の下タブを隠す（重なり防止） */
+body.mode-fit .tabbar { display: none; }
+
+/* セーフエリア下の高さを測るための見えない要素 */
+.asw-probe { position: fixed; bottom: 0; height: env(safe-area-inset-bottom, 0px); width: 0; visibility: hidden; pointer-events: none; }

@@ -1,0 +1,15 @@
+{
+  "name": "筋トレ",
+  "short_name": "筋トレ",
+  "description": "食事・運動・体重を記録して、今日痩せてるか分かるアプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#16a34a",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
